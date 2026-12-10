@@ -7,10 +7,13 @@ import { validateSchema } from '../middlewares/validateSchema.js';
 import { uploadToCloudinary } from '../middlewares/uploadImage.js';
 import { createPaymentSchema, updatePaymentStatusSchema } from '../schemas/payment.schemas.js';
 import {
-    getPayments, createPayment, getPayment, updatePayment, deletePayment, uploadReceipt
+    getPayments, createPayment, getPayment, updatePayment, deletePayment, uploadReceipt, getPaymentInfo
 } from '../controllers/payment.controller.js';
 
 const router = Router();
+
+// Datos bancarios (CLABE) del estudio: requiere sesión
+router.get('/payments/info', authRequired, getPaymentInfo);
 
 router.get('/payments', authRequired, attachRole, getPayments);
 router.post('/payments/receipt', authRequired, uploadToCloudinary, uploadReceipt);   // sube comprobante (imagen)

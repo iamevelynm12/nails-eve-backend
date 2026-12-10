@@ -39,6 +39,10 @@ app.use((req, res, next) => {
     next();
 });
 
+// Rutas de estado: Render consulta /health para saber si el servidor está vivo.
+app.get('/', (req, res) => res.json({ message: 'API de Nails Eve Designs funcionando' }));
+app.get('/health', (req, res) => res.sendStatus(200));
+
 // CORS: solo el frontend autorizado, con credenciales (cookies)
 app.use(cors({
     origin: ALLOWED_ORIGINS,
@@ -73,6 +77,12 @@ const authLimiter = rateLimit({
 });
 app.use('/api/login', authLimiter);
 app.use('/api/register', authLimiter);
+
+// Las respuestas de la API no se guardan en caché del navegador
+app.use('/api', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store');
+  next();
+});
 
 // Registrar las rutas de la API REST
 app.use('/api/', authRoutes);

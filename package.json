@@ -6,7 +6,10 @@
   "main": "src/index.js",
   "scripts": {
     "dev": "nodemon src/index.js",
-    "setup": "node src/libs/initialSetup.js"
+    "start": "node src/index.js",
+    "setup": "node src/libs/initialSetup.js",
+    "reset-admin": "node src/libs/resetAdmin.js"
+
   },
   "keywords": [],
   "author": "Iam Evelyn",

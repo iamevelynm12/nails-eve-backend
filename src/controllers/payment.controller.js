@@ -1,6 +1,7 @@
 // src/controllers/payment.controller.js
 import Payment from '../models/payment.model.js';
 import Booking from '../models/booking.model.js';
+import { BANK_INFO } from '../config.js';
 
 // Ids de las citas que pertenecen al usuario (para filtrar pagos/cotizaciones)
 const myBookingIds = async (userId) => (await Booking.find({ user: userId }).select('_id')).map((b) => b._id);
@@ -90,4 +91,13 @@ export const deletePayment = async (req, res) => {
         console.log(error);
         return res.status(500).json({ message: ['Error al eliminar el pago'] });
     }
+};
+
+// Datos para la transferencia SPEI. Solo para usuarias con sesión iniciada.
+export const getPaymentInfo = (req, res) => {
+    const { banco, titular, clabe } = BANK_INFO;
+    if (!banco || !titular || !/^\d{18}$/.test(clabe)) {
+        return res.status(503).json({ message: ['Los datos bancarios aún no están configurados'] });
+    }
+    res.json({ banco, titular, clabe });
 };
